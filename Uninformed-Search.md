@@ -21,6 +21,29 @@ For more clarification, we give an example like an animation with start to end(l
 
 ![DFS](https://github.com/amirkazi99/MIS-Project/blob/402547340e30aa223fe97638d73afaf8a0c78385/Depth-First-Search.gif)
 
+### Properties
+
+**Completeness**
+
+It depends on the search space:
+* If the search space is finite, then Depth-First Search is complete as it will expand every node within a limited search tree.
+* if there are infinitely many alternatives, it might not find a solution.
+
+**Time complexity**
+
+(Equivalent to the number of nodes traversed in DFS. )
+> $T(n)= 1 + n +n^2 + n^3 + ... + n^d = O(n^d)$
+
+**Space complexity**
+
+(Equivalent to how large can the fringe get. )
+> O(n*d)
+
+**Optimality**
+
+DFS is not optimal, meaning the number of steps in reaching the solution, or the cost spent in reaching it is high. 
+
+
 
 
 ## Uniform-Cost Search 
