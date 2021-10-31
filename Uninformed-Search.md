@@ -1,6 +1,5 @@
 # Uninformed Search
 
-
 ##  Depth-first search
 
 Depth-first search (**DFS**) is an algorithm for traversing or searching tree or graph data structures. The algorithm starts at the root node (selecting some arbitrary node as the root node in the case of a graph) and explores as far as possible along each branch before backtracking
@@ -28,5 +27,34 @@ For more clarification, we give an example like an animation with start to end(l
 
 Uniform-Cost Search (**UCS**) is a variant of Dijikstra’s algorithm. Here, instead of inserting all vertices into a priority queue, we insert only source, then one by one insert when needed. In every step, we check if the item is already in priority queue (using visited array). If yes, we perform decrease key, else we insert it. 
 This variant of Dijkstra is useful for infinite graphs and those graph which are too large to represent in the memory. Uniform-Cost Search is mainly used in Artificial Intelligence.
+
+|Step|Description|Shape|
+|----|-----------|-----|
+|0|Example graph |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
+|1|First, we just have the source node in the queue |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/2.jpg)|
+|2|Then, we add its children to the priority queue with their cumulative distance as priority |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.1.jpg)|
+|3|Now, A has the minimum distance (i.e., maximum priority), so it is extracted from the list. Since A is not the destination, its children are added to the PQ.(in pervious step node 1 had minimun cost)|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.jpg)|
+|4|B has the maximum priority now, so its children are added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/4.jpg)|
+|5|Up next, G will be removed and its children will be added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/5.jpg)|
+|6|C and I have the same distance, so we will remove alphabetically|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/6.jpg)|
+|7|Next, we remove I; however, I has no further children, so there is no update to the queue. After that, we remove D. D only has one child, E, with a cumulative distance of 10. However, E already exists in our queue with a lesser distance, so we will not add it again.The next minimum distance is that of E, so that is what we will remove|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/7.jpg)|
+|8|Now, the minimum cost is F, so it will be removed and its child (J) will be added|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/8.jpg)|
+|9|After this, H has the minimum cost so it will be removed, but it has no children to be added:|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/9.jpg)|
+|10|Finally, we remove the Dest node, check that it is our target, and stop the algorithm here. The minimum distance between the source and destination nodes (i.e., 8) has been found.|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
