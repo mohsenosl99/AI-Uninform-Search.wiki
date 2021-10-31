@@ -1,5 +1,65 @@
 # Uninformed Search
 
+# Contents 
+
+1. Introduction
+2. Breadth-first Search
+3. Uniform cost search
+4. Depth-first Search
+5. Depth-limited Search
+6. Iterative deepening depth-first search
+7. Bidirectional search
+8. Conclusion
+
+
+## Introduction
+
+
+## Breadth-first Search
+
+
+## Uniform-Cost Search 
+
+Uniform-Cost Search (**UCS**) is a variant of Dijikstra’s algorithm. Here, instead of inserting all vertices into a priority queue, we insert only source, then one by one insert when needed. In every step, we check if the item is already in priority queue (using visited array). If yes, we perform decrease key, else we insert it. 
+This variant of Dijkstra is useful for infinite graphs and those graph which are too large to represent in the memory. Uniform-Cost Search is mainly used in Artificial Intelligence.
+
+|Step|Description|Shape|
+|----|-----------|-----|
+|0|Example graph |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
+|1|First, we just have the source node in the queue |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/2.jpg)|
+|2|Then, we add its children to the priority queue with their cumulative distance as priority |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.1.jpg)|
+|3|Now, A has the minimum distance (i.e., maximum priority), so it is extracted from the list. Since A is not the destination, its children are added to the PQ.(in pervious step node 1 had minimun cost)|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.jpg)|
+|4|B has the maximum priority now, so its children are added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/4.jpg)|
+|5|Up next, G will be removed and its children will be added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/5.jpg)|
+|6|C and I have the same distance, so we will remove alphabetically|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/6.jpg)|
+|7|Next, we remove I; however, I has no further children, so there is no update to the queue. After that, we remove D. D only has one child, E, with a cumulative distance of 10. However, E already exists in our queue with a lesser distance, so we will not add it again.The next minimum distance is that of E, so that is what we will remove|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/7.jpg)|
+|8|Now, the minimum cost is F, so it will be removed and its child (J) will be added|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/8.jpg)|
+|9|After this, H has the minimum cost so it will be removed, but it has no children to be added:|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/9.jpg)|
+|10|Finally, we remove the Dest node, check that it is our target, and stop the algorithm here. The minimum distance between the source and destination nodes (i.e., 8) has been found.|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
+
+
+### Properties
+
+**Completeness**
+
+* Yes, if step cost ≥ ε. Therefore, it will get stuck in an infinite loop if there is a path with an infinite sequence of zero-cost actions.
+
+**Time complexity**
+
+Let C* be cost of the optimal solution, and ε be each step to get closer to the goal node. Then the number of steps is C/ε .
+Hence, the worst-case time complexity of Uniform-cost search is O( b^(C*/ε) ).
+
+ 
+**Space complexity**
+
+The same logic is for space complexity.Number of nodes with f ≤ cost of optimal solution, O(b^⌈C∗/ε⌉)
+> O(nd)
+
+**Optimality**
+
+* Uniform-cost search is optimal. This is because, at every step the path with the least cost is chosen, and paths never gets shorter as nodes are added, ensuring that the search expands nodes in the order of their optimal path cost
+
+
 ##  Depth-first search
 
 Depth-first search (**DFS**) is an algorithm for traversing or searching tree or graph data structures. The algorithm starts at the root node (selecting some arbitrary node as the root node in the case of a graph) and explores as far as possible along each branch before backtracking
@@ -46,47 +106,14 @@ DFS is not optimal, meaning the number of steps in reaching the solution, or the
 
 
 
+## Depth-limited Search
 
-## Uniform-Cost Search 
+## Iterative deepening depth-first search
 
-Uniform-Cost Search (**UCS**) is a variant of Dijikstra’s algorithm. Here, instead of inserting all vertices into a priority queue, we insert only source, then one by one insert when needed. In every step, we check if the item is already in priority queue (using visited array). If yes, we perform decrease key, else we insert it. 
-This variant of Dijkstra is useful for infinite graphs and those graph which are too large to represent in the memory. Uniform-Cost Search is mainly used in Artificial Intelligence.
+## Bidirectional search
 
-|Step|Description|Shape|
-|----|-----------|-----|
-|0|Example graph |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
-|1|First, we just have the source node in the queue |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/2.jpg)|
-|2|Then, we add its children to the priority queue with their cumulative distance as priority |![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.1.jpg)|
-|3|Now, A has the minimum distance (i.e., maximum priority), so it is extracted from the list. Since A is not the destination, its children are added to the PQ.(in pervious step node 1 had minimun cost)|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/3.jpg)|
-|4|B has the maximum priority now, so its children are added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/4.jpg)|
-|5|Up next, G will be removed and its children will be added to the queue|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/5.jpg)|
-|6|C and I have the same distance, so we will remove alphabetically|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/6.jpg)|
-|7|Next, we remove I; however, I has no further children, so there is no update to the queue. After that, we remove D. D only has one child, E, with a cumulative distance of 10. However, E already exists in our queue with a lesser distance, so we will not add it again.The next minimum distance is that of E, so that is what we will remove|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/7.jpg)|
-|8|Now, the minimum cost is F, so it will be removed and its child (J) will be added|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/8.jpg)|
-|9|After this, H has the minimum cost so it will be removed, but it has no children to be added:|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/9.jpg)|
-|10|Finally, we remove the Dest node, check that it is our target, and stop the algorithm here. The minimum distance between the source and destination nodes (i.e., 8) has been found.|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
+## Conclusion
 
-
-### Properties
-
-**Completeness**
-
-* Yes, if step cost ≥ ε. Therefore, it will get stuck in an infinite loop if there is a path with an infinite sequence of zero-cost actions.
-
-**Time complexity**
-
-Let C* be cost of the optimal solution, and ε be each step to get closer to the goal node. Then the number of steps is C/ε .
-Hence, the worst-case time complexity of Uniform-cost search is O( b^(C*/ε) ).
-
- 
-**Space complexity**
-
-The same logic is for space complexity.Number of nodes with f ≤ cost of optimal solution, O(b^⌈C∗/ε⌉)
-> O(nd)
-
-**Optimality**
-
-* Uniform-cost search is optimal. This is because, at every step the path with the least cost is chosen, and paths never gets shorter as nodes are added, ensuring that the search expands nodes in the order of their optimal path cost
 
 
 
