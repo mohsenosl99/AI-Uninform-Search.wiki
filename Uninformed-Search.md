@@ -18,6 +18,7 @@
 ## Breadth-first Search
 It is one of the algorithms to search a graph or a tree to find a specific thing we’re looking for. It is an uninformed kind of search and uses memory to search nodes. The procedure of it is that the algorithm starts from a node and explores all the nodes above it that are in the same level and it chooses the shallowest unexpanded node for expansion. This algorithm has some similarities with the DFS algorithm but it is different in some ways. 
 
+![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/fdec3c2.jpg)
  
 Now let’s talk about this algorithm features and performance measures.
 
@@ -211,7 +212,7 @@ IDDFS algorithm is optimal if path cost equals 1.
 ## Bidirectional search
 This algorithm is one of the algorithms that is being used for searching a graph or tree. It is originated from BFS algorithm but with the difference that it starts searching from two nodes and precede to search until those two intersect with each other. This algorithm is so much faster and simpler than the BFS algorithm and using this algorithm is appropriate when all the nodes or at least goal states are defined clearly and the branching factor is exactly the same in both directions. For example, in the chart below. If we start from nodes 0 and 14, these two will reach out to each other on node 7 and then the path will be found.
  
-
+![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/bidir.png)
 
 Now let’s talk about its features and performance measures.
 
