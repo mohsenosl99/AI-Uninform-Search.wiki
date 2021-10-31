@@ -38,7 +38,7 @@ This variant of Dijkstra is useful for infinite graphs and those graph which are
 |10|Finally, we remove the Dest node, check that it is our target, and stop the algorithm here. The minimum distance between the source and destination nodes (i.e., 8) has been found.|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
 
 
-### Properties
+### Performance Measure:
 
 **Completeness**
 
@@ -81,7 +81,7 @@ For more clarification, we give an example like an animation with start to end(l
 
 ![DFS](https://github.com/amirkazi99/MIS-Project/blob/402547340e30aa223fe97638d73afaf8a0c78385/Depth-First-Search.gif)
 
-### Properties
+### Performance Measure:
 
 **Completeness**
 
@@ -107,6 +107,35 @@ DFS is not optimal, meaning the number of steps in reaching the solution, or the
 
 
 ## Depth-limited Search
+
+The depth-limited search (DLS) method is almost equal to depth-first search (DFS), but DLS can work on the infinite state space problem because it bounds the depth of the search tree with a predetermined limit L. Nodes at this depth limit are treated as if they had no successors.
+
+Depth-limited search can be terminated with two Conditions of failure:
+
+* Standard failure value: It indicates that problem does not have any solution.
+* Cutoff failure value: It defines no solution for the problem within a given depth limit.
+
+Look at the picture 
+
+### Performance Measure:
+
+**Completeness**
+
+The limited path introduces another problem which is the case when we choose l < d, in which is our DLS will never reach a goal, in this case we can say that DLS is not complete.
+
+**Optimality**
+
+One can view DFS as a special case of the depth DLS, that DFS is DLS with l = infinity.
+DLS is not optimal even if l > d.
+
+**Time Complexity**
+
+>Time complexity of DLS algorithm is O(b^l)
+
+**Space Complexity**
+
+>Space complexity of DLS algorithm is O(b*l)
+
 
 ## Iterative deepening depth-first search
 
