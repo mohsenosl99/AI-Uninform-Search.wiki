@@ -32,12 +32,13 @@ It depends on the search space:
 **Time complexity**
 
 (Equivalent to the number of nodes traversed in DFS. )
-> $T(n)= 1 + n +n^2 + n^3 + ... + n^d = O(n^d)$
+> T(n)= 1 + n +n^2 + n^3 + ... + n^d = O(n^d)
 
+ 
 **Space complexity**
 
 (Equivalent to how large can the fringe get. )
-> O(n*d)
+> O(nd)
 
 **Optimality**
 
@@ -66,9 +67,26 @@ This variant of Dijkstra is useful for infinite graphs and those graph which are
 |10|Finally, we remove the Dest node, check that it is our target, and stop the algorithm here. The minimum distance between the source and destination nodes (i.e., 8) has been found.|![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/UCS/Photo/1.jpg)|
 
 
+### Properties
 
+**Completeness**
 
+* Yes, if step cost ≥ ε. Therefore, it will get stuck in an infinite loop if there is a path with an infinite sequence of zero-cost actions.
 
+**Time complexity**
+
+Let C* be cost of the optimal solution, and ε be each step to get closer to the goal node. Then the number of steps is C/ε .
+Hence, the worst-case time complexity of Uniform-cost search is O( b^(C*/ε) ).
+
+ 
+**Space complexity**
+
+The same logic is for space complexity.Number of nodes with f ≤ cost of optimal solution, O(b^⌈C∗/ε⌉)
+> O(nd)
+
+**Optimality**
+
+* Uniform-cost search is optimal. This is because, at every step the path with the least cost is chosen, and paths never gets shorter as nodes are added, ensuring that the search expands nodes in the order of their optimal path cost
 
 
 
