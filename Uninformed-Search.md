@@ -16,6 +16,28 @@
 
 
 ## Breadth-first Search
+It is one of the algorithms to search a graph or a tree to find a specific thing we’re looking for. It is an uninformed kind of search and uses memory to search nodes. The procedure of it is that the algorithm starts from a node and explores all the nodes above it that are in the same level and it chooses the shallowest unexpanded node for expansion. This algorithm has some similarities with the DFS algorithm but it is different in some ways. 
+
+ 
+Now let’s talk about this algorithm features and performance measures.
+
+**Time complexity**
+
+It is O(b^(d+1)). This is an exponential complexity which is so much
+
+**Space complexity**
+
+This algorithm keeps every nodes in its memory, thus it would be equal to O(b^(d+1))
+
+**Completeness**
+
+It’s a complete algorithm only and only that if b is finite.
+
+**Optimality**
+
+It is not an optimal algorithm in general but if cost of steps be equal to one, this algorithm would be optimal.
+
+As it is obvious this algorithm has some pros and cons. The benefit of it is that it is accurate and easy to run and implement. But if the goal be at depth 21, this algorithm would take hundreds of years to find the solution.
 
 
 ## Uniform-Cost Search 
@@ -187,6 +209,26 @@ IDDFS algorithm is optimal if path cost equals 1.
 
 
 ## Bidirectional search
+This algorithm is one of the algorithms that is being used for searching a graph or tree. It is originated from BFS algorithm but with the difference that it starts searching from two nodes and precede to search until those two intersect with each other. This algorithm is so much faster and simpler than the BFS algorithm and using this algorithm is appropriate when all the nodes or at least goal states are defined clearly and the branching factor is exactly the same in both directions. For example, in the chart below. If we start from nodes 0 and 14, these two will reach out to each other on node 7 and then the path will be found.
+ 
+
+
+Now let’s talk about its features and performance measures.
+
+**Completeness**
+
+It is a complete algorithm.
+
+**Optimality**
+
+Again like BFS algorithm, it is not an optimal algorithm in general but if cost of steps be equal to one, this algorithm would be optimal.
+
+**Time and Space Complexity**
+
+It uses memory to save queues and nodes that had been expanded. But the time for reaching an optimal solution is half of the time in BFS algorithm and this is what makes this algorithm so attractive to use.
+
+
+
 
 ## Conclusion
 
