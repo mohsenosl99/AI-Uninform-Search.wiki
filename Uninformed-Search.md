@@ -115,18 +115,14 @@ Depth-limited search can be terminated with two Conditions of failure:
 * Standard failure value: It indicates that problem does not have any solution.
 * Cutoff failure value: It defines no solution for the problem within a given depth limit.
 
-Look at the picture 
+Look at the example:
+![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/DLS/depth-limited-search-algorithm.png)
 
 ### Performance Measure:
 
 **Completeness**
 
 The limited path introduces another problem which is the case when we choose l < d, in which is our DLS will never reach a goal, in this case we can say that DLS is not complete.
-
-**Optimality**
-
-One can view DFS as a special case of the depth DLS, that DFS is DLS with l = infinity.
-DLS is not optimal even if l > d.
 
 **Time Complexity**
 
@@ -136,8 +132,59 @@ DLS is not optimal even if l > d.
 
 >Space complexity of DLS algorithm is O(b*l)
 
+**Optimality**
+
+One can view DFS as a special case of the depth DLS, that DFS is DLS with l = infinity.
+DLS is not optimal even if l > d.
+
 
 ## Iterative deepening depth-first search
+
+The iterative deepening algorithm is a combination of DFS and BFS algorithms. This search algorithm finds out the best depth limit and does it by gradually increasing the limit until a goal is found.
+
+This algorithm performs depth-first search up to a certain "depth limit", and it keeps increasing the depth limit after each iteration until the goal node is found.
+
+This Search algorithm combines the benefits of Breadth-first search's fast search and depth-first search's memory efficiency.
+
+The iterative search algorithm is useful uninformed search when search space is large, and depth of goal node is unknown.
+
+**Example**
+
+Look at the example below.
+
+![](https://github.com/mohsenosl99/AI-Uninform-Search/blob/main/DLS/2021-10-31_19-21-51.jpg)
+
+Suppose that node M is goal. So we start from Limit =0 (node A). We check that A is goal or not, if it is not we add 1 to limit and check the nodes of B and C. So continue until reach the goal.
+
+### Performance Measure:
+
+**Completeness**
+
+This algorithm is complete is ifthe branching factor is finite.
+
+**Time Complexity**
+
+> T( b ) = (d+1)b^0 + db^1 + (d−1)b^2 + ... + bd = O( b^d )
+
+or more precisely
+
+> O(b^d(1 – 1/b)^-2)
+
+Note: In this algorithm because of the fact that we want to avoid space problems, we won't store any data therefore we may have to repeat some actions but it won't trouble us because time complexity still remains O( b^d ), similar to BFS.
+
+
+**Space Complexity**
+
+The space complexity of IDDFS will be O(bd).
+
+**Optimality**
+
+IDDFS algorithm is optimal if path cost equals 1.
+
+
+
+
+
 
 ## Bidirectional search
 
